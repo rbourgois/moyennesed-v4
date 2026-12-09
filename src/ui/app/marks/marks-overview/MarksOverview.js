@@ -9,6 +9,7 @@ import RecentMarkCard from "./RecentMarkCard";
 import CustomAdLayer from "../../../components/CustomAdLayer";
 import CustomChooser from "../../../components/CustomChooser";
 import CustomEvolutionChart from "../../../components/CustomEvolutionChart";
+import CustomEvolutionStats from "../../../components/CustomEvolutionStats";
 import CustomAnimatedIndicator from "../../../components/CustomAnimatedIndicator";
 import CustomAdBannerForOtherApp from "../../../components/CustomAdBannerForOtherApp";
 import CustomAnalyticsConsentBanner from "../../../components/CustomAnalyticsConsentBanner";
@@ -226,6 +227,14 @@ function MarksOverview({
           )}
         />
       
+        {showEvolution && canShowAverage && (
+          <CustomEvolutionStats
+            listOfValues={periods[selectedPeriod]?.averageHistory}
+            color={theme.colors.primary}
+            title="la période"
+          />
+        )}
+
         {/* Lastest marks */}
         <Text style={[theme.fonts.bodyLarge, { marginBottom: 0 }]}>Dernières notes</Text>
         {Object.keys(periods[selectedPeriod]?.marks || {}).length > 0 ? (
