@@ -10,6 +10,7 @@ import CustomModal from "../../../components/CustomModal";
 import CustomSection from "../../../components/CustomSection";
 import CustomChooser from "../../../components/CustomChooser";
 import CustomEvolutionChart from "../../../components/CustomEvolutionChart";
+import CustomEvolutionStats from "../../../components/CustomEvolutionStats";
 import CustomCoefficientPicker from "../../../components/CustomCoefficientPicker";
 import CustomAnimatedIndicator from "../../../components/CustomAnimatedIndicator";
 import CustomSimpleInformationCard from "../../../components/CustomSimpleInformationCard";
@@ -318,6 +319,16 @@ function SubjectPage({
                 height: 22,
               }]}>{showEvolution ? "Moyenne" : "Evolution"}</Text>
             </PressableScale>
+          )}
+
+          {showEvolution && (
+            <View style={{ paddingHorizontal: 20 }}>
+              <CustomEvolutionStats
+                listOfValues={shownSubject.averageHistory}
+                color={light}
+                title="la matière"
+              />
+            </View>
           )}
 
           {/* Actual page */}
